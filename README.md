@@ -4,7 +4,7 @@ Sistema de gestión para tienda desarrollado con Laravel 12 + Vue 3 + Vite.
 
 ---
 
-##  Requisitos Previos
+## Requisitos Previos
 
 Antes de comenzar, asegúrate de tener instalado lo siguiente en tu sistema:
 
@@ -44,7 +44,46 @@ git --version
 
 ---
 
-##  Instalación y Configuración
+##  Estrategia de ramas (Git Flow)
+
+El proyecto sigue un flujo de trabajo basado en tres ramas principales:
+
+### `master` (o `main`)
+- **Propósito**: Contiene el código listo para producción.
+- **Características**:
+  - Solo se fusionan cambios desde `staging` después de pruebas exhaustivas.
+  - Cada commit en `master` debería idealmente ir acompañado de una etiqueta de versión (ej. `v1.0.0`).
+  - Está protegida contra merges directos; solo se aceptan Pull Requests desde `staging` con revisión de calidad.
+
+### `staging`
+- **Propósito**: Entorno de preproducción para validación final y pruebas de integración.
+- **Características**:
+  - Se despliega automáticamente en un servidor de pruebas (staging) para que el equipo de QA o el cliente puedan validar.
+  - Recibe merges desde `dev` una vez que las funcionalidades están completas y pasan las pruebas unitarias.
+  - Desde aquí se hacen los merges a `master` cuando se aprueba el release.
+
+### `dev` (o `develop`)
+- **Propósito**: Rama de integración continua para el desarrollo diario.
+- **Características**:
+  - Todos los desarrolladores crean ramas de funcionalidad (`feature/*`) a partir de `dev`.
+  - Una vez que una funcionalidad está terminada y probada localmente, se fusiona mediante Pull Request a `dev`.
+  - En `dev` se ejecutan las pruebas automáticas (CI) y se realizan integraciones frecuentes.
+
+### Flujo de trabajo típico
+
+1. Crear una rama desde `dev`:  
+   `git checkout -b feature/nueva-funcionalidad dev`
+2. Desarrollar y hacer commits en la rama `feature`.
+3. Abrir un Pull Request hacia `dev`.
+4. Tras revisión y aprobación, fusionar la rama a `dev`.
+5. Cuando se alcanza un hito, se crea un Pull Request de `dev` a `staging` para pruebas.
+6. Una vez validado en `staging`, se fusiona a `master` y se despliega a producción.
+
+Este flujo garantiza que **master** esté siempre estable, **staging** sea un reflejo fiel de lo que irá a producción y **dev** sea el área de trabajo activa.
+
+---
+
+## Instalación y Configuración
 
 ### Paso 1: Clonar el repositorio
 
@@ -77,9 +116,9 @@ DB_PASSWORD=
 
 ---
 
-##  COMANDOS PRINCIPALES
+## COMANDOS PRINCIPALES
 
-###  Instalar Dependencias
+### Instalar Dependencias
 
 ```bash
 # Instalar dependencias de PHP (Laravel)
@@ -89,19 +128,19 @@ composer install
 npm install
 ```
 
-###  Generar Key de Laravel
+### Generar Key de Laravel
 
 ```bash
 php artisan key:generate
 ```
 
-###  Ejecutar Migraciones
+### Ejecutar Migraciones
 
 ```bash
 php artisan migrate
 ```
 
-###  LEVANTAR EL PROYECTO
+### LEVANTAR EL PROYECTO
 
 **Abre dos terminales diferentes:**
 
@@ -123,7 +162,7 @@ npm run dev
 
 ---
 
-##  Arquitectura del Proyecto
+## Arquitectura del Proyecto
 
 Este proyecto sigue el patrón **MVC (Model-View-Controller)** de Laravel, integrado con Vue 3 para el frontend.
 
@@ -136,11 +175,9 @@ MVC Pattern
 └── Controller (Controladores) → Lógica de negocio
 ```
 
----
+### 📁 Estructura del Proyecto
 
-## 📁 Estructura del Proyecto
-
-### BACKEND (Laravel)
+#### BACKEND (Laravel)
 
 ```
 app/
@@ -172,7 +209,7 @@ public/
 └── index.php                 #  Punto de entrada de Laravel
 ```
 
-###  FRONTEND (Vue 3 + Vite)
+#### FRONTEND (Vue 3 + Vite)
 
 ```
 resources/
@@ -435,7 +472,7 @@ Route::prefix('api/productos')->group(function () {
 
 ---
 
-##  Trabajar con Modelos
+## Trabajar con Modelos
 
 ### Crear un Modelo
 
@@ -495,12 +532,13 @@ public function store(Request $request)
 
 ### Laravel Artisan
 
+```bash
 # Crear migración
 php artisan make:migration create_productos_table
 
 # Ejecutar migraciones
 php artisan migrate
-
+```
 
 ---
 
@@ -530,7 +568,7 @@ El proyecto incluye un componente de ejemplo `TestComponent` con CRUD completo:
 
 ---
 
-##  Contribución
+## Contribución
 
 1. Fork el proyecto
 2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
@@ -538,10 +576,10 @@ El proyecto incluye un componente de ejemplo `TestComponent` con CRUD completo:
 4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
+> **Nota:** Asegúrate de que tu rama base sea `dev` y sigue el flujo de ramas descrito en la sección correspondiente.
+
 ---
 
-##  Autor
+## Autor
 
 Tienda La Moderna - Sistema de Gestión
-
-
