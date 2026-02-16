@@ -23,4 +23,32 @@ Route::prefix('api/test')->group(function () {
     
     // DELETE - Eliminar recurso
     Route::delete('/{id}', [TestController::class, 'destroy']);
+
+
+});
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+
+// Rutas API para ProveedorController
+Route::prefix('api/proveedores')->group(function () {
+    // GET - Listar todos los proveedores (opcional: implementa index en el controlador)
+    Route::get('/', [ProveedorController::class, 'index']);
+    
+    // GET - Mostrar un proveedor por id
+    Route::get('/{id}', [ProveedorController::class, 'show']);
+    
+    // POST - Crear nuevo proveedor
+    Route::post('/', [ProveedorController::class, 'store']);
+    
+    // PUT - Actualizar proveedor completo
+    Route::put('/{id}', [ProveedorController::class, 'update']);
+    
+    // PATCH - Actualizar proveedor parcialmente (si lo deseas)
+    Route::patch('/{id}', [ProveedorController::class, 'update']);
+    
+    // DELETE - Eliminar proveedor (si implementas destroy)
+    Route::delete('/{id}', [ProveedorController::class, 'destroy']);
 });
