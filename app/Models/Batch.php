@@ -5,19 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Lote extends Model
+class Batch extends Model
 {
     protected $table = 'Lotes_Cat';
     protected $primaryKey = 'ID_Lote';
     public $timestamps = false;
-
     protected $fillable = [
         'Num_Lote',
         'Fecha_Caducidad'
     ];
-
-    public function productos(): HasMany
+    public function products(): HasMany
     {
-        return $this->hasMany(Producto::class, 'Lote', 'ID_Lote');
+        // Usamos el nombre del modelo en inglés y la llave foránea 'Lote'
+        return $this->hasMany(Product::class, 'Lote', 'ID_Lote');
     }
 }

@@ -5,14 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Cliente extends Model
+class Customer extends Model
 {
     protected $table = 'Clientes_Cat';
-    
     protected $primaryKey = 'ID_Cliente';
-
     public $timestamps = false; 
-
     protected $fillable = [
         'Nombre',
         'Apellido_Paterno',
@@ -23,8 +20,9 @@ class Cliente extends Model
     protected $casts = [
         'Cliente_Activo' => 'boolean'
     ];
-    public function ventas(): HasMany
+    public function sales(): HasMany
     {
-        return $this->hasMany(Venta::class, 'ID_Cliente', 'ID_Cliente');
+        
+        return $this->hasMany(Sale::class, 'ID_Cliente', 'ID_Cliente');
     }
 }

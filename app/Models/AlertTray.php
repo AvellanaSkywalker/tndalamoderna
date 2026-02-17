@@ -4,13 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class BandejaAlerta extends Model
+class AlertTray extends Model
 {
-
     protected $table = 'Bandeja_Alertas';
     protected $primaryKey = 'ID_Alerta';
     public $timestamps = false;
-
     protected $fillable = [
         'Mensaje',
         'Tipo_Alerta',

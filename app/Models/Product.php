@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Producto extends Model
+class Product extends Model
 {
     protected $table = 'Productos_Cat';
+
     protected $primaryKey = 'ID_Producto';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -28,13 +30,15 @@ class Producto extends Model
         'Precio_Venta' => 'decimal:2'
     ];
 
-    public function proveedor(): BelongsTo
+    public function supplier(): BelongsTo
     {
-        return $this->belongsTo(Proveedores::class, 'ID_Prove', 'ID_Proveedor');
+        
+        return $this->belongsTo(Supplier::class, 'ID_Prove', 'ID_Proveedor');
     }
-
-    public function loteRelacion(): BelongsTo
+    
+    public function batch(): BelongsTo
     {
-        return $this->belongsTo(Lote::class, 'Lote', 'ID_Lote');
+        
+        return $this->belongsTo(Batch::class, 'Lote', 'ID_Lote');
     }
 }

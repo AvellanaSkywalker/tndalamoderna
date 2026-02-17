@@ -5,10 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Proveedores extends Model
+class Supplier extends Model
 {
-    protected $table = 'Proveedores_Cat'; //
-    protected $primaryKey = 'ID_Proveedor'; //
+    
+    protected $table = 'Proveedores_Cat';
+
+    protected $primaryKey = 'ID_Proveedor';
+
     public $timestamps = false; 
 
     protected $fillable = [
@@ -27,9 +30,9 @@ class Proveedores extends Model
         'Codigo_Postal' => 'integer' 
     ];
 
-    public function productos(): HasMany
+    public function products(): HasMany
     {
-        // La llave foránea en Productos_Cat es ID_Prove
-        return $this->hasMany(Producto::class, 'ID_Prove', 'ID_Proveedor');
+        
+        return $this->hasMany(Product::class, 'ID_Prove', 'ID_Proveedor');
     }
 }

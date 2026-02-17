@@ -5,10 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class DetalleVenta extends Model
+class SaleDetail extends Model
 {
+
     protected $table = 'Detalle_Venta';
+
     protected $primaryKey = 'ID_Detalle_Venta';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -18,13 +21,15 @@ class DetalleVenta extends Model
         'Precio_Unitario'
     ];
 
-    public function venta(): BelongsTo
+    public function sale(): BelongsTo
     {
-        return $this->belongsTo(Venta::class, 'ID_Venta', 'ID_Venta');
+       
+        return $this->belongsTo(Sale::class, 'ID_Venta', 'ID_Venta');
     }
 
-    public function producto(): BelongsTo
+    public function product(): BelongsTo
     {
-        return $this->belongsTo(Producto::class, 'ID_Producto', 'ID_Producto');
+        
+        return $this->belongsTo(Product::class, 'ID_Producto', 'ID_Producto');
     }
 }

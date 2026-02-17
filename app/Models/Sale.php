@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Venta extends Model
+class Sale extends Model
 {
     protected $table = 'Ventas';
+
     protected $primaryKey = 'ID_Venta';
+
     public $timestamps = false;
 
     protected $fillable = [
@@ -20,13 +22,15 @@ class Venta extends Model
         'Cambio'
     ];
 
-    public function cliente(): BelongsTo
+    public function customer(): BelongsTo
     {
-        return $this->belongsTo(Cliente::class, 'ID_Cliente', 'ID_Cliente');
+        
+        return $this->belongsTo(Customer::class, 'ID_Cliente', 'ID_Cliente');
     }
 
-    public function detalles(): HasMany
+    public function details(): HasMany
     {
-        return $this->hasMany(DetalleVenta::class, 'ID_Venta', 'ID_Venta');
+        
+        return $this->hasMany(SaleDetail::class, 'ID_Venta', 'ID_Venta');
     }
 }

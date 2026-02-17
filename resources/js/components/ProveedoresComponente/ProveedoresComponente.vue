@@ -100,7 +100,7 @@ export default {
       error.value = null;
       try {
         if (editing.value) {
-          await axios.put(/api/proveedores/${form.value.ID_Proveedor}, form.value);
+          await axios.put(`/api/proveedores/${form.value.ID_Proveedor}`, form.value);
         } else {
           await axios.post('/api/proveedores', form.value);
         }
@@ -134,7 +134,7 @@ export default {
     const deleteProveedor = async (id) => {
       if (!confirm('¿Eliminar proveedor?')) return;
       try {
-        await axios.delete(/api/proveedores/${id});
+        await axios.delete(`/api/proveedores/${id}`);
         await fetchProveedores();
       } catch (e) {
         error.value = 'Error al eliminar el proveedor.';
