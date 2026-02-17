@@ -2,66 +2,139 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Customer;
-use Illuminate\Http\Request;
+use App\Services\CustomerService;
+use App\Http\Requests\CreateCustomerRequest;
+use App\Http\Requests\UpdateCustomerRequest;
 use Illuminate\Http\JsonResponse;
 
 class CustomerController extends Controller
 {
-    /**
-     * AGREGAR: Crear un nuevo cliente
-     */
-    public function store(Request $request): JsonResponse
-    {
-        $data = $request->validate([
-            'Nombre'           => 'required|string|max:30',
-            'Apellido_Paterno' => 'required|string|max:30',
-            'Apellido_Materno' => 'required|string|max:30',
-            'Numero_Telefono'  => 'required|string|max:10',
-            'Cliente_Activo'   => 'required|boolean',
-        ]);
-
-        $customer = Customer::create($data);
-
-        return response()->json([
-            'message' => 'Cliente agregado exitosamente',
-            'data' => $customer
-        ], 201);
-    }
+    public function __construct(
+        private CustomerService $customerService
+    ) {}
 
     /**
-     * MODIFICAR: Actualizar un cliente existente
+     * GET /api/clientes
+     * Listar todos los clientes
      */
-    public function update(Request $request, $id): JsonResponse
+    public function index(): JsonResponse
     {
-        $customer = Customer::find($id);
+        try {
+            $customers = $this->customerService->getAllCustomers();
 
-        if (!$customer) {
-            return response()->json(['message' => 'Cliente no encontrado'], 404);
+            return response()->json([
+                'data' => $customers
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al obtener clientes',
+                'error' => $e->getMessage()
+            ], 500);
         }
-
-        $data = $request->validate([
-            'Nombre'           => 'sometimes|required|string|max:30',
-            'Apellido_Paterno' => 'sometimes|required|string|max:30',
-            'Apellido_Materno' => 'sometimes|required|string|max:30',
-            'Numero_Telefono'  => 'sometimes|required|string|max:10',
-            'Cliente_Activo'   => 'sometimes|required|boolean',
-        ]);
-
-        $customer->update($data);
-
-        return response()->json([
-            'message' => 'Cliente actualizado exitosamente',
-            'data' => $customer
-        ], 200);
     }
 
     /**
-     * Mostrar un cliente específico
+     * GET /api/clientes/{id}
+     * Ver un cliente específico
      */
-    public function show($id): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        $customer = Customer::find($id);
-        return $customer ? response()->json($customer) : response()->json(['message' => 'Cliente no encontrado'], 404);
+        try {
+            $customer = $this->customerService->getCustomerById($id);
+
+            return response()->json([
+                'data' => $customer
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Cliente no encontrado',
+                'error' => $e->getMessage()
+            ], 404);
+        }
+    }
+
+    /**
+     * POST /api/clientes
+     * Crear un nuevo cliente
+     */
+    public function store(CreateCustomerRequest $request): JsonResponse
+    {
+        try {
+            $customer = $this->customerService->createCustomer($request->validated());
+
+            return response()->json([
+                'message' => 'Cliente creado exitosamente',
+                'data' => $customer
+            ], 201);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al crear cliente',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * PUT /api/clientes/{id}
+     * Actualizar un cliente existente
+     */
+    public function update(UpdateCustomerRequest $request, int $id): JsonResponse
+    {
+        try {
+            $this->customerService->updateCustomer($id, $request->validated());
+
+            return response()->json([
+                'message' => 'Cliente actualizado exitosamente'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al actualizar cliente',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * DELETE /api/clientes/{id}
+     * Eliminar un cliente
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        try {
+            $this->customerService->deleteCustomer($id);
+
+            return response()->json([
+                'message' => 'Cliente eliminado exitosamente'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al eliminar cliente',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * GET /api/clientes/{id}/compras
+     * Obtener historial de compras de un cliente
+     */
+    public function purchases(int $id): JsonResponse
+    {
+        try {
+            $purchases = $this->customerService->getCustomerPurchases($id);
+
+            return response()->json([
+                'data' => $purchases
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al obtener historial de compras',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

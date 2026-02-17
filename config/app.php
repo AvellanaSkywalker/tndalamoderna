@@ -123,4 +123,19 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Sales Mode
+    |--------------------------------------------------------------------------
+    |
+    | Determina qué implementación usar para las ventas:
+    | - 'sp' = Stored Procedures (por defecto, mantiene lógica en DB)
+    | - 'eloquent' = Eloquent ORM (migrado a Laravel)
+    |
+    | Cambiar en .env: SALES_MODE=sp o SALES_MODE=eloquent
+    |
+    */
+
+    'sales_mode' => env('SALES_MODE', 'sp'),
+
 ];

@@ -2,51 +2,164 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Batch;
-use Illuminate\Http\Request;
+use App\Services\BatchService;
+use App\Http\Requests\CreateBatchRequest;
+use App\Http\Requests\UpdateBatchRequest;
 use Illuminate\Http\JsonResponse;
 
 class BatchController extends Controller
 {
+    public function __construct(
+        private BatchService $batchService
+    ) {}
+
     /**
-     *Registrar un nuevo lote en el sistema
+     * GET /api/lotes
+     * Listar todos los lotes
      */
-    public function store(Request $request): JsonResponse
+    public function index(): JsonResponse
     {
-        $data = $request->validate([
-            'Num_Lote'        => 'required|string|max:20',
-            'Fecha_Caducidad' => 'required|date',
-        ]);
+        try {
+            $batches = $this->batchService->getAllBatches();
 
-        $batch = Batch::create($data);
-
-        return response()->json([
-            'message' => 'Lote agregado exitosamente',
-            'data' => $batch
-        ], 201);
+            return response()->json([
+                'data' => $batches
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al obtener lotes',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     /**
-     * Modificar los datos de un lote existente
+     * GET /api/lotes/{id}
+     * Ver un lote específico
      */
-    public function update(Request $request, $id): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        $batch = Batch::find($id);
+        try {
+            $batch = $this->batchService->getBatchById($id);
 
-        if (!$batch) {
-            return response()->json(['message' => 'Lote no encontrado'], 404);
+            return response()->json([
+                'data' => $batch
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Lote no encontrado',
+                'error' => $e->getMessage()
+            ], 404);
         }
+    }
 
-        $data = $request->validate([
-            'Num_Lote'        => 'sometimes|required|string|max:20',
-            'Fecha_Caducidad' => 'sometimes|required|date',
-        ]);
+    /**
+     * POST /api/lotes
+     * Registrar un nuevo lote
+     */
+    public function store(CreateBatchRequest $request): JsonResponse
+    {
+        try {
+            $batch = $this->batchService->createBatch($request->validated());
 
-        $batch->update($data);
+            return response()->json([
+                'message' => 'Lote creado exitosamente',
+                'data' => $batch
+            ], 201);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al crear lote',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 
-        return response()->json([
-            'message' => 'Lote actualizado exitosamente',
-            'data' => $batch
-        ], 200);
+    /**
+     * PUT /api/lotes/{id}
+     * Actualizar un lote existente
+     */
+    public function update(UpdateBatchRequest $request, int $id): JsonResponse
+    {
+        try {
+            $this->batchService->updateBatch($id, $request->validated());
+
+            return response()->json([
+                'message' => 'Lote actualizado exitosamente'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al actualizar lote',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * DELETE /api/lotes/{id}
+     * Eliminar un lote
+     */
+    public function destroy(int $id): JsonResponse
+    {
+        try {
+            $this->batchService->deleteBatch($id);
+
+            return response()->json([
+                'message' => 'Lote eliminado exitosamente'
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al eliminar lote',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * GET /api/lotes/producto/{productoId}
+     * Obtener lotes de un producto específico
+     */
+    public function byProduct(int $productoId): JsonResponse
+    {
+        try {
+            $batches = $this->batchService->getBatchesByProduct($productoId);
+
+            return response()->json([
+                'data' => $batches
+            ], 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al obtener lotes del producto',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * GET /api/lotes/proximos-vencer/{dias}
+     * Obtener lotes próximos a vencer
+     */
+    public function expiringInDays(int $dias): JsonResponse
+    {
+        try {
+            $batches = $this->batchService->getExpiringBatches($dias);
+
+            return response()->json([
+                'data' => $batches,
+                'dias' => $dias
+            ], 200);
+        } catch (\InvalidArgumentException $e) {
+            return response()->json([
+                'message' => $e->getMessage()
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Error al obtener lotes próximos a vencer',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

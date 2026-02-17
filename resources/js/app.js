@@ -1,13 +1,14 @@
 import { createApp } from 'vue';
-import ProveedorManager from './components/ProveedorManager.vue';
-import TestComponent from './components/testcomponente/TestComponent.vue';
+import Home from './components/Home/Home.vue';
 import '../css/app.css';
 
-const app = createApp({});
-
-// Registrar componentes globales
-app.component('proveedor-manager', ProveedorManager);
-app.component('test-component', TestComponent);
+// Crear la app con un componente raíz que usa Home
+const app = createApp({
+  components: {
+    Home
+  },
+  template: '<Home />'
+});
 
 // Montar la app en el elemento con id="app"
 app.mount('#app');
