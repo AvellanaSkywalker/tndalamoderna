@@ -8,7 +8,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class SaleResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
+     * transforma en array.
      *
      * @return array<string, mixed>
      */

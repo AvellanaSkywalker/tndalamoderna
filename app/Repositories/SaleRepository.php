@@ -13,14 +13,13 @@ use Illuminate\Support\Facades\DB;
 class SaleRepository implements SaleRepositoryInterface
 {
     /**
-     * MÉTODO PRINCIPAL: Registrar venta usando Stored Procedure
+     *  registra venta usando Stored Procedure
      * 
-     * Este es el método que se usa actualmente en producción.
-     * Mantiene la lógica en la base de datos.
+     * 
      */
     public function registerSaleWithSP(SaleData $saleData): array
     {
-        // Preparar datos para el SP
+        // prepara datos para el SP
         $detallesJson = json_encode(array_map(function ($detail) {
             return [
                 'ID_Producto' => $detail->productId,
@@ -31,7 +30,7 @@ class SaleRepository implements SaleRepositoryInterface
             ];
         }, $saleData->details));
 
-        // Llamar al stored procedure
+        // llama al stored procedure
         $result = DB::select(
             'EXEC sp_registrar_venta ?, ?, ?, ?, ?',
             [
@@ -52,12 +51,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * MÉTODO ALTERNATIVO: Registrar venta usando Eloquent
-     * 
-     * Este método replica la lógica del SP pero usando Eloquent.
-     * Útil para migración futura o cuando se necesite mayor control.
-     * 
-     * NOTA: No se usa por defecto, solo como alternativa de migración.
+     * registra venta usando Eloquent
      */
     public function registerSaleWithEloquent(SaleData $saleData): array
     {
@@ -70,7 +64,7 @@ class SaleRepository implements SaleRepositoryInterface
             'Fecha_y_Hora_Venta' => now()
         ]);
 
-        // Crear los detalles y actualizar inventario
+        // crea los detalles y actualiza inventario
         foreach ($saleData->details as $detail) {
             // Crear detalle de venta
             SaleDetail::create([
@@ -82,7 +76,7 @@ class SaleRepository implements SaleRepositoryInterface
                 'Descuento' => $detail->discount
             ]);
 
-            // Actualizar inventario (restar stock)
+            // actualiza inventario (restar stock)
             $producto = Product::find($detail->productId);
             if ($producto) {
                 $producto->Cantidad -= $detail->quantity;
@@ -99,7 +93,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * Obtener todas las ventas con sus relaciones
+     * obtiene todas las ventas con sus relaciones
      */
     public function getAll(): array
     {
@@ -110,7 +104,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * Obtener venta por ID con relaciones
+     * obtiene venta por ID con relaciones
      */
     public function getById(int $saleId): ?array
     {
@@ -121,7 +115,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * MÉTODO PRINCIPAL: Corte diario usando Stored Procedure
+     * principal: corte diario usando Stored Procedure
      */
     public function getDailyCashCutWithSP(string $date): array
     {
@@ -131,7 +125,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * MÉTODO ALTERNATIVO: Corte diario usando Eloquent
+     * alter: corte diario usando Eloquent
      */
     public function getDailyCashCutWithEloquent(string $date): array
     {
@@ -153,7 +147,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * MÉTODO PRINCIPAL: Reporte semanal usando Stored Procedure
+     * princicpal: reporte semanal usando Stored Procedure
      */
     public function getWeeklyReportWithSP(string $startDate, string $endDate): array
     {
@@ -163,7 +157,7 @@ class SaleRepository implements SaleRepositoryInterface
     }
 
     /**
-     * MÉTODO ALTERNATIVO: Reporte semanal usando Eloquent
+     * alter: reporte semanal usando Eloquent
      */
     public function getWeeklyReportWithEloquent(string $startDate, string $endDate): array
     {
@@ -174,7 +168,7 @@ class SaleRepository implements SaleRepositoryInterface
         $totalVentas = $ventas->count();
         $montoTotal = $ventas->sum('Total');
 
-        // Productos más vendidos
+        // productos mas vendidos
         $productosVendidos = [];
         foreach ($ventas as $venta) {
             foreach ($venta->detalles as $detalle) {

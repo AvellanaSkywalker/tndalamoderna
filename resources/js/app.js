@@ -2,7 +2,7 @@ import { createApp } from 'vue';
 import Home from './components/Home/Home.vue';
 import '../css/app.css';
 
-// Crear la app con un componente raíz que usa Home
+// crea la app con un componente raiz que usa Home
 const app = createApp({
   components: {
     Home
@@ -10,5 +10,5 @@ const app = createApp({
   template: '<Home />'
 });
 
-// Montar la app en el elemento con id="app"
+// monta la app en el elemento con id="app"
 app.mount('#app');

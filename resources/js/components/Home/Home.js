@@ -1,16 +1,9 @@
 /**
- * COMPONENTE HOME - EJEMPLO SIMPLE
- * =================================
- * 
- * Este componente muestra cómo hacer llamadas API directamente
- * desde el componente, sin usar composables.
- * 
+
  * ESTRUCTURA:
- * 1. Imports (Vue + API client)
- * 2. Estado reactivo (ref)
- * 3. Métodos (funciones que hacen llamadas API)
- * 4. Lifecycle (onMounted para cargar datos al iniciar)
- * 5. Return (exponer variables y métodos al template)
+ * 3. metodos funciones que hacen llamadas API
+ * 4. lifecycle onMounted para cargar datos al iniciar
+ * 5. return expone variables y métodos al template
  */
 
 import { ref, onMounted } from 'vue';
@@ -28,11 +21,11 @@ export default {
     const error = ref(null);
     
     // ========================================
-    // MÉTODOS
+    // METODOS
     // ========================================
     
     /**
-     * Cargar productos desde la API
+     * carga productos desde la API
      * GET /api/productos
      */
     const cargarProductos = async () => {
@@ -40,7 +33,7 @@ export default {
       error.value = null;
       
       try {
-        // Llamada directa a la API
+        // llamada directa a la API
         const response = await apiClient.get('/productos');
         productos.value = response.data;
         
@@ -54,7 +47,7 @@ export default {
     };
     
     /**
-     * Ejemplo: Crear un producto
+     * crear un producto
      * POST /api/productos
      */
     const crearProducto = async (datosProducto) => {
@@ -64,7 +57,7 @@ export default {
       try {
         const response = await apiClient.post('/productos', datosProducto);
         
-        // Agregar el nuevo producto a la lista
+        // agrega el nuevo producto a la lista
         productos.value.push(response.data);
         
         console.log('Producto creado:', response.data);
@@ -79,7 +72,7 @@ export default {
     };
     
     /**
-     * Ejemplo: Actualizar un producto
+     *actualiza un producto
      * PUT /api/productos/{id}
      */
     const actualizarProducto = async (id, datosProducto) => {
@@ -89,7 +82,7 @@ export default {
       try {
         const response = await apiClient.put(`/productos/${id}`, datosProducto);
         
-        // Actualizar en la lista
+        // actualiza en la lista
         const index = productos.value.findIndex(p => p.id === id);
         if (index !== -1) {
           productos.value[index] = response.data;
@@ -107,7 +100,7 @@ export default {
     };
     
     /**
-     * Ejemplo: Eliminar un producto
+     * elimina un producto
      * DELETE /api/productos/{id}
      */
     const eliminarProducto = async (id) => {
@@ -117,7 +110,7 @@ export default {
       try {
         await apiClient.delete(`/productos/${id}`);
         
-        // Remover de la lista
+        // removue de la lista
         productos.value = productos.value.filter(p => p.id !== id);
         
         console.log('Producto eliminado:', id);
@@ -131,15 +124,15 @@ export default {
     };
     
     // ========================================
-    // LIFECYCLE
+    // lifecycle
     // ========================================
     onMounted(() => {
-      // Cargar productos cuando el componente se monta
+      // carga productos cuando el componente se monta
       cargarProductos();
     });
     
     // ========================================
-    // RETURN - Exponer al template
+    // expone el template
     // ========================================
     return {
       // Estado
@@ -147,7 +140,7 @@ export default {
       loading,
       error,
       
-      // Métodos
+      // metodos
       cargarProductos,
       crearProducto,
       actualizarProducto,

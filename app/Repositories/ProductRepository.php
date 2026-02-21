@@ -47,7 +47,7 @@ class ProductRepository implements ProductRepositoryInterface
                 ]
             );
 
-            // Obtener el producto recién creado
+            // obtiene el producto recien creado
             $products = DB::select(
                 'SELECT TOP 1 * FROM Productos WHERE nombre = ? ORDER BY id DESC',
                 [$data['nombre']]

@@ -11,7 +11,7 @@ class SupplierService
     ) {}
 
     /**
-     * Obtener todos los proveedores
+     * obtiene todos los proveedores
      */
     public function getAllSuppliers(): array
     {
@@ -19,7 +19,7 @@ class SupplierService
     }
 
     /**
-     * Obtener un proveedor por ID
+     * obtiene un proveedor por ID
      */
     public function getSupplierById(int $id)
     {
@@ -27,7 +27,7 @@ class SupplierService
     }
 
     /**
-     * Crear un nuevo proveedor
+     * crea un nuevo proveedor
      */
     public function createSupplier(array $data)
     {
@@ -36,7 +36,7 @@ class SupplierService
     }
 
     /**
-     * Actualizar un proveedor
+     * actualiza un proveedor
      */
     public function updateSupplier(int $id, array $data): bool
     {
@@ -44,11 +44,11 @@ class SupplierService
     }
 
     /**
-     * Eliminar un proveedor
+     * elimina un proveedor
      */
     public function deleteSupplier(int $id): bool
     {
-        // Validar que no tenga productos activos
+        // valida que no tenga productos activos
         $products = $this->supplierRepository->getSupplierProducts($id);
 
         if (count($products) > 0) {
@@ -61,7 +61,7 @@ class SupplierService
     }
 
     /**
-     * Obtener productos de un proveedor
+     * obtiene productos de un proveedor
      */
     public function getSupplierProducts(int $supplierId): array
     {
@@ -69,7 +69,7 @@ class SupplierService
     }
 
     /**
-     * Obtener proveedores activos
+     * obtiene proveedores activos
      */
     public function getActiveSuppliers(): array
     {
@@ -77,7 +77,7 @@ class SupplierService
     }
 
     /**
-     * Buscar proveedores
+     * busca proveedores
      */
     public function searchSuppliers(string $query): array
     {
@@ -89,7 +89,7 @@ class SupplierService
     }
 
     /**
-     * Validar datos del proveedor
+     * valida datos del proveedor
      */
     private function validateSupplierData(array $data): void
     {

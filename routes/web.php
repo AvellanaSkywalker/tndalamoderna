@@ -7,10 +7,10 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Aquí se registran las rutas web de tu aplicación. Estas rutas son
-| cargadas por el RouteServiceProvider y todas tendrán el middleware "web".
+| aqui se registran las rutas web las rutas son
+| cargadas por el RouteServiceProvider y todas tendran el middleware web.
 |
-| Las rutas API están en routes/api.php
+| las rutas API estan en routes/api.php
 |
 */
 

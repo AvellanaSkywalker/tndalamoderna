@@ -9,7 +9,7 @@ class SaleData
         public readonly float $total,
         public readonly float $payment,
         public readonly float $change,
-        public readonly array $details // Array de DetailData
+        public readonly array $details // array de DetailData
     ) {}
 
     public static function fromRequest(array $data): self

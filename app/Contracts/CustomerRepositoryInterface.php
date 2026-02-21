@@ -5,42 +5,42 @@ namespace App\Contracts;
 interface CustomerRepositoryInterface
 {
     /**
-     * Obtener todos los clientes
+     * obtiene todos los clientes
      */
     public function getAllCustomers(): array;
 
     /**
-     * Obtener un cliente por ID
+     * obtiene un cliente por ID
      */
     public function getCustomerById(int $id);
 
     /**
-     * Crear un nuevo cliente
+     * crea un nuevo cliente
      */
     public function createCustomer(array $data);
 
     /**
-     * Actualizar un cliente existente
+     * actualiza un cliente existente
      */
     public function updateCustomer(int $id, array $data): bool;
 
     /**
-     * Eliminar un cliente (soft delete)
+     * elimina un cliente (soft delete)
      */
     public function deleteCustomer(int $id): bool;
 
     /**
-     * Buscar clientes por nombre o teléfono
+     * busca clientes por nombre o telefono
      */
     public function searchCustomers(string $query): array;
 
     /**
-     * Obtener historial de compras de un cliente
+     * obtiene historial de compras de un cliente
      */
     public function getCustomerPurchases(int $customerId): array;
 
     /**
-     * Obtener clientes activos
+     * obtiene clientes activos
      */
     public function getActiveCustomers(): array;
 }

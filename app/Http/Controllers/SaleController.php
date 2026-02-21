@@ -19,7 +19,7 @@ class SaleController extends Controller
     ) {}
 
     /**
-     * Registrar una nueva venta
+     * registra una nueva venta
      * Usa el Service que delega al Repository (SP o Eloquent según config)
      */
     public function store(RegisterSaleRequest $request): JsonResponse
@@ -39,7 +39,7 @@ class SaleController extends Controller
     }
 
     /**
-     * Obtener todas las ventas
+     * obtiene todas las ventas
      */
     public function index(): JsonResponse
     {
@@ -55,7 +55,7 @@ class SaleController extends Controller
     }
 
     /**
-     * Obtener una venta específica
+     * obtiene una venta especifica
      */
     public function show(int $id): JsonResponse
     {
@@ -76,8 +76,8 @@ class SaleController extends Controller
     }
 
     /**
-     * Corte de caja diario
-     * Usa el Service que delega al Repository (SP o Eloquent según config)
+     * corte de caja diario
+     * usa el Service que delega al Repository (SP o Eloquent)
      */
     public function corteDiario(Request $request): JsonResponse
     {
@@ -99,7 +99,7 @@ class SaleController extends Controller
 
     /**
      * Reporte semanal
-     * Usa el Service que delega al Repository (SP o Eloquent según config)
+     * usa el Service que delega al Repository (SP o Eloquent según config)
      */
     public function reporteSemanal(Request $request): JsonResponse
     {
@@ -122,12 +122,12 @@ class SaleController extends Controller
     }
 
     /**
-     * Descargar reporte semanal en PDF
+     * descarga reporte semanal en PDF
      */
     public function reporteSemanalPDF()
     {
         try {
-            // Obtener datos del reporte
+            // obtiene datos del reporte
             $pdo = DB::connection()->getPdo();
             $stmt = $pdo->prepare('EXEC sp_reporte_semanal');
             $stmt->execute();
@@ -138,7 +138,7 @@ class SaleController extends Controller
             $stmt->nextRowset();
             $gananciaSemanal = $stmt->fetchAll(\PDO::FETCH_OBJ);
 
-            // Obtener alertas recientes para incluir en el reporte
+            // obtiene alertas recientes para incluir en el reporte
             $alertasResumen = DB::table('Bandeja_Alertas')
                 ->select('Tipo_Alerta', DB::raw('count(*) as total'))
                 ->whereDate('Fecha_Generada', '>=', Carbon::now()->subDays(7))
@@ -146,7 +146,7 @@ class SaleController extends Controller
                 ->pluck('total', 'Tipo_Alerta')
                 ->toArray();
 
-            // Preparar datos para la vista
+            // prepara datos para la vista
             $data = [
                 'ventasDiarias' => $ventasDiarias,
                 'productos' => $productos,
@@ -157,12 +157,12 @@ class SaleController extends Controller
                 'fechaReporte' => Carbon::now()->format('d/m/Y H:i:s')
             ];
 
-            // Generar PDF
+            // genera PDF
             $pdf = Pdf::loadView('reportes.reporte_semanal', $data)
                 ->setPaper('a4', 'portrait')
                 ->setOption('defaultFont', 'Arial');
 
-            // Descargar PDF con nombre descriptivo
+            // descargar PDF con nombre descriptivo
             $nombreArchivo = 'reporte_semanal_' . Carbon::now()->format('Y-m-d_His') . '.pdf';
 
             return $pdf->download($nombreArchivo);

@@ -11,7 +11,7 @@ class BatchService
     ) {}
 
     /**
-     * Obtener todos los lotes
+     * obtiene todos los lotes
      */
     public function getAllBatches(): array
     {
@@ -19,7 +19,7 @@ class BatchService
     }
 
     /**
-     * Obtener un lote por ID
+     * obtiene un lote por ID
      */
     public function getBatchById(int $id)
     {
@@ -27,7 +27,7 @@ class BatchService
     }
 
     /**
-     * Crear un nuevo lote
+     * crea un nuevo lote
      */
     public function createBatch(array $data)
     {
@@ -36,7 +36,7 @@ class BatchService
     }
 
     /**
-     * Actualizar un lote
+     * actualiza un lote
      */
     public function updateBatch(int $id, array $data): bool
     {
@@ -44,7 +44,7 @@ class BatchService
     }
 
     /**
-     * Eliminar un lote
+     * elimina un lote
      */
     public function deleteBatch(int $id): bool
     {
@@ -52,7 +52,7 @@ class BatchService
     }
 
     /**
-     * Obtener lotes por producto
+     * obtiene lotes por producto
      */
     public function getBatchesByProduct(int $productId): array
     {
@@ -60,7 +60,7 @@ class BatchService
     }
 
     /**
-     * Obtener lotes próximos a vencer
+     * obtiene lotes proximos a vencer
      */
     public function getExpiringBatches(int $days): array
     {
@@ -74,7 +74,7 @@ class BatchService
     }
 
     /**
-     * Obtener lotes vencidos
+     * obtiene lotes vencidos
      */
     public function getExpiredBatches(): array
     {
@@ -82,7 +82,7 @@ class BatchService
     }
 
     /**
-     * Validar datos del lote
+     * valida datos del lote
      */
     private function validateBatchData(array $data): void
     {

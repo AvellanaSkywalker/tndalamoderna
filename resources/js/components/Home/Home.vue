@@ -2,17 +2,17 @@
   <div class="home">
     <h1>Bienvenido a Tienda La Moderna</h1>
     
-    <!-- Mostrar loading -->
+    <!-- loading -->
     <div v-if="loading" class="loading">
       Cargando productos...
     </div>
     
-    <!-- Mostrar error -->
+    <!--  error -->
     <div v-if="error" class="error">
       {{ error }}
     </div>
     
-    <!-- Mostrar productos -->
+    <!--  productos -->
     <div v-if="!loading && !error" class="content">
       <h2>Productos ({{ productos.length }})</h2>
       

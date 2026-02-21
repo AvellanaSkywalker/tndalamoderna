@@ -11,7 +11,7 @@ class CustomerService
     ) {}
 
     /**
-     * Obtener todos los clientes
+     * obtiene todos los clientes
      */
     public function getAllCustomers(): array
     {
@@ -19,7 +19,7 @@ class CustomerService
     }
 
     /**
-     * Obtener un cliente por ID
+     * obtiene un cliente por ID
      */
     public function getCustomerById(int $id)
     {
@@ -27,7 +27,7 @@ class CustomerService
     }
 
     /**
-     * Crear un nuevo cliente
+     * crea un nuevo cliente
      */
     public function createCustomer(array $data)
     {
@@ -36,7 +36,7 @@ class CustomerService
     }
 
     /**
-     * Actualizar un cliente
+     * actualiza un cliente
      */
     public function updateCustomer(int $id, array $data): bool
     {
@@ -44,7 +44,7 @@ class CustomerService
     }
 
     /**
-     * Eliminar un cliente
+     * elimina un cliente
      */
     public function deleteCustomer(int $id): bool
     {
@@ -52,7 +52,7 @@ class CustomerService
     }
 
     /**
-     * Buscar clientes
+     * busca clientes
      */
     public function searchCustomers(string $query): array
     {
@@ -64,7 +64,7 @@ class CustomerService
     }
 
     /**
-     * Obtener historial de compras
+     * obtiene historial de compras
      */
     public function getCustomerPurchases(int $customerId): array
     {
@@ -72,7 +72,7 @@ class CustomerService
     }
 
     /**
-     * Obtener clientes activos
+     * obtiene clientes activos
      */
     public function getActiveCustomers(): array
     {
@@ -80,7 +80,7 @@ class CustomerService
     }
 
     /**
-     * Validar datos del cliente
+     * valida datos del cliente
      */
     private function validateCustomerData(array $data): void
     {

@@ -15,7 +15,7 @@ class CustomerController extends Controller
 
     /**
      * GET /api/clientes
-     * Listar todos los clientes
+     * lista todos los clientes
      */
     public function index(): JsonResponse
     {
@@ -35,7 +35,7 @@ class CustomerController extends Controller
 
     /**
      * GET /api/clientes/{id}
-     * Ver un cliente específico
+     * ve un cliente especifico
      */
     public function show(int $id): JsonResponse
     {
@@ -55,7 +55,7 @@ class CustomerController extends Controller
 
     /**
      * POST /api/clientes
-     * Crear un nuevo cliente
+     * crea un nuevo cliente
      */
     public function store(CreateCustomerRequest $request): JsonResponse
     {
@@ -80,7 +80,7 @@ class CustomerController extends Controller
 
     /**
      * PUT /api/clientes/{id}
-     * Actualizar un cliente existente
+     * actualiza un cliente existente
      */
     public function update(UpdateCustomerRequest $request, int $id): JsonResponse
     {
@@ -100,7 +100,7 @@ class CustomerController extends Controller
 
     /**
      * DELETE /api/clientes/{id}
-     * Eliminar un cliente
+     * elimina un cliente
      */
     public function destroy(int $id): JsonResponse
     {
@@ -120,7 +120,7 @@ class CustomerController extends Controller
 
     /**
      * GET /api/clientes/{id}/compras
-     * Obtener historial de compras de un cliente
+     * obtiene historial de compras de un cliente
      */
     public function purchases(int $id): JsonResponse
     {

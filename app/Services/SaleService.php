@@ -17,8 +17,6 @@ class SaleService
      * 'sp' = Usar stored procedures (por defecto)
      * 'eloquent' = Usar Eloquent (migrado)
      * 
-     * Cambiar esta configuración en .env:
-     * SALES_MODE=sp  o  SALES_MODE=eloquent
      */
     private string $mode;
 
@@ -29,30 +27,29 @@ class SaleService
     }
 
     /**
-     * Registrar nueva venta
+     * registra nueva venta
      * 
      * Usa el modo configurado (SP o Eloquent)
      */
     public function registerSale(SaleData $saleData): array
     {
-        // Validar datos antes de procesar
+        // valida datos antes de procesar
         $this->validateSaleData($saleData);
 
-        // Ejecutar dentro de transacción
+        // ejecuta dentro de transaccion
         return DB::transaction(function () use ($saleData) {
             if ($this->mode === 'eloquent') {
                 return $this->saleRepository->registerSaleWithEloquent($saleData);
             }
 
-            // Por defecto: usar SP (modo original)
+            // por defecto: usar SP 
             return $this->saleRepository->registerSaleWithSP($saleData);
         });
     }
 
     /**
-     * MÉTODO EXPLÍCITO: Forzar uso de SP
-     * 
-     * Útil para testing o cuando se necesite asegurar que se usa el SP
+     *  Forzar uso de SP
+     *
      */
     public function registerSaleWithSP(SaleData $saleData): array
     {
@@ -64,7 +61,7 @@ class SaleService
     }
 
     /**
-     * MÉTODO EXPLÍCITO: Forzar uso de Eloquent
+     *  Forzar uso de Eloquent
      * 
      * Útil para testing de la migración
      */
@@ -78,7 +75,7 @@ class SaleService
     }
 
     /**
-     * Validar datos de la venta
+     * valida datos de la venta
      */
     private function validateSaleData(SaleData $saleData): void
     {
@@ -90,7 +87,7 @@ class SaleService
             );
         }
 
-        // Validar stock disponible para cada producto
+        //valida stock disponible para cada producto
         foreach ($saleData->details as $detail) {
             $producto = Product::find($detail->productId);
 
@@ -113,7 +110,7 @@ class SaleService
     }
 
     /**
-     * Obtener todas las ventas
+     * obtiene  todas las ventas
      */
     public function getAllSales(): array
     {
@@ -121,7 +118,7 @@ class SaleService
     }
 
     /**
-     * Obtener venta por ID
+     * obtiene venta por ID
      */
     public function getSaleById(int $saleId): ?array
     {
@@ -129,7 +126,7 @@ class SaleService
     }
 
     /**
-     * Obtener corte diario
+     * obtiene corte diario
      */
     public function getDailyCashCut(string $date): array
     {
@@ -141,7 +138,7 @@ class SaleService
     }
 
     /**
-     * Obtener reporte semanal
+     * obtiene reporte semanal
      */
     public function getWeeklyReport(string $startDate, string $endDate): array
     {
@@ -153,7 +150,7 @@ class SaleService
     }
 
     /**
-     * Cambiar modo de operación dinámicamente (solo para testing)
+     * cambia modo de operación dinámicamente (solo para testing)
      */
     public function setMode(string $mode): void
     {
@@ -165,7 +162,7 @@ class SaleService
     }
 
     /**
-     * Obtener modo actual
+     * obtiene modo actual
      */
     public function getMode(): string
     {

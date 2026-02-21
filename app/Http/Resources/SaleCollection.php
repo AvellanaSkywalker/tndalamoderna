@@ -8,9 +8,9 @@ use Illuminate\Http\Resources\Json\ResourceCollection;
 class SaleCollection extends ResourceCollection
 {
     /**
-     * Transform the resource collection into an array.
+     * transforma en array.
      *
-     * @return array<int|string, mixed>
+     * @return array<int|string,
      */
     public function toArray(Request $request): array
     {

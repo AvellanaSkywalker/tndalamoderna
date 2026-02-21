@@ -11,7 +11,7 @@ class ProductService
     ) {}
 
     /**
-     * Obtener todos los productos o uno específico
+     * obtiene todos los productos o uno especifico
      */
     public function getProducts(?int $id = null): array
     {
@@ -19,7 +19,7 @@ class ProductService
     }
 
     /**
-     * Crear producto (usa modo configurado: sp o eloquent)
+     * crea producto (usa modo configurado: sp o eloquent)
      */
     public function createProduct(array $data)
     {
@@ -35,7 +35,7 @@ class ProductService
     }
 
     /**
-     * Actualizar producto
+     * actualiza producto
      */
     public function updateProduct(int $id, array $data): bool
     {
@@ -49,7 +49,7 @@ class ProductService
     }
 
     /**
-     * Eliminar producto
+     * elimina producto
      */
     public function deleteProduct(int $id): bool
     {
@@ -63,7 +63,7 @@ class ProductService
     }
 
     /**
-     * Buscar productos
+     * busca productos
      */
     public function searchProducts(string $query): array
     {
@@ -75,7 +75,7 @@ class ProductService
     }
 
     /**
-     * Obtener productos con stock bajo
+     * obtiene productos con stock bajo
      */
     public function getLowStockProducts(): array
     {
@@ -83,7 +83,7 @@ class ProductService
     }
 
     /**
-     * Obtener productos por categoría
+     * }obtiene productos por categoría
      */
     public function getProductsByCategory(string $categoria): array
     {
@@ -91,7 +91,7 @@ class ProductService
     }
 
     /**
-     * Ajustar stock
+     * ajusta stock
      */
     public function adjustStock(int $id, int $cantidad, string $motivo): bool
     {
@@ -99,7 +99,7 @@ class ProductService
     }
 
     /**
-     * Validar reglas de negocio
+     * valida reglas de negocio
      */
     private function validateBusinessRules(array $data): void
     {

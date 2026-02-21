@@ -7,42 +7,42 @@ use App\DTOs\SaleData;
 interface SaleRepositoryInterface
 {
     /**
-     * Registrar venta usando stored procedure (método original)
+     * registra venta usando stored procedure 
      */
     public function registerSaleWithSP(SaleData $saleData): array;
 
     /**
-     * Registrar venta usando Eloquent (método migrado)
+     * registra venta usando Eloquent 
      */
     public function registerSaleWithEloquent(SaleData $saleData): array;
 
     /**
-     * Obtener todas las ventas
+     * obtiene todas las ventas
      */
     public function getAll(): array;
 
     /**
-     * Obtener venta por ID
+     * obtiene venta por ID
      */
     public function getById(int $saleId): ?array;
 
     /**
-     * Obtener corte diario usando SP
+     * obtiene corte diario usando SP
      */
     public function getDailyCashCutWithSP(string $date): array;
 
     /**
-     * Obtener corte diario usando Eloquent
+     * obtiene corte diario usando Eloquent
      */
     public function getDailyCashCutWithEloquent(string $date): array;
 
     /**
-     * Obtener reporte semanal usando SP
+     * obtiene reporte semanal usando SP
      */
     public function getWeeklyReportWithSP(string $startDate, string $endDate): array;
 
     /**
-     * Obtener reporte semanal usando Eloquent
+     * obtiene reporte semanal usando Eloquent
      */
     public function getWeeklyReportWithEloquent(string $startDate, string $endDate): array;
 }

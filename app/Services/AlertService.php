@@ -11,7 +11,7 @@ class AlertService
     ) {}
 
     /**
-     * Generar alertas automáticas
+     * genera alertas 
      */
     public function generateAlerts(): bool
     {
@@ -25,7 +25,7 @@ class AlertService
     }
 
     /**
-     * Obtener todas las alertas
+     * obtiene todas las alertas
      */
     public function getAllAlerts(): array
     {
@@ -33,7 +33,7 @@ class AlertService
     }
 
     /**
-     * Obtener alertas por tipo
+     * obtiene alertas por tipo
      */
     public function getAlertsByType(string $tipo): array
     {
@@ -49,13 +49,13 @@ class AlertService
     }
 
     /**
-     * Obtener alertas del día
+     * obtiene alertas del dia
      */
     public function getTodayAlerts(): array
     {
         $alerts = $this->alertRepository->getTodayAlerts();
 
-        // Agrupar por tipo para resumen
+        // agrupa por tipo para resumen
         $summary = [];
         foreach ($alerts as $alert) {
             $tipo = $alert['Tipo_Alerta'] ?? 'sin_tipo';
@@ -70,7 +70,7 @@ class AlertService
     }
 
     /**
-     * Obtener alertas activas (no resueltas)
+     * obtiene alertas activas (no resueltas)
      */
     public function getActiveAlerts(): array
     {
@@ -78,7 +78,7 @@ class AlertService
     }
 
     /**
-     * Crear alerta manualmente
+     * crea alerta manualmente
      */
     public function createAlert(array $data)
     {
@@ -87,7 +87,7 @@ class AlertService
     }
 
     /**
-     * Marcar alerta como resuelta
+     * mrca alerta como resuelta
      */
     public function resolveAlert(int $id): bool
     {
@@ -95,7 +95,7 @@ class AlertService
     }
 
     /**
-     * Eliminar una alerta
+     * elimina una alerta
      */
     public function deleteAlert(int $id): bool
     {
@@ -103,7 +103,7 @@ class AlertService
     }
 
     /**
-     * Validar datos de alerta
+     * valida datos de alerta
      */
     private function validateAlertData(array $data): void
     {

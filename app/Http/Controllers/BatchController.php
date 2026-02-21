@@ -15,7 +15,7 @@ class BatchController extends Controller
 
     /**
      * GET /api/lotes
-     * Listar todos los lotes
+     * lista todos los lotes
      */
     public function index(): JsonResponse
     {
@@ -35,7 +35,7 @@ class BatchController extends Controller
 
     /**
      * GET /api/lotes/{id}
-     * Ver un lote específico
+     * ve un lote especifico
      */
     public function show(int $id): JsonResponse
     {
@@ -55,7 +55,7 @@ class BatchController extends Controller
 
     /**
      * POST /api/lotes
-     * Registrar un nuevo lote
+     * registra un nuevo lote
      */
     public function store(CreateBatchRequest $request): JsonResponse
     {
@@ -80,7 +80,7 @@ class BatchController extends Controller
 
     /**
      * PUT /api/lotes/{id}
-     * Actualizar un lote existente
+     * actualiza un lote existente
      */
     public function update(UpdateBatchRequest $request, int $id): JsonResponse
     {
@@ -100,7 +100,7 @@ class BatchController extends Controller
 
     /**
      * DELETE /api/lotes/{id}
-     * Eliminar un lote
+     * elimina un lote
      */
     public function destroy(int $id): JsonResponse
     {
@@ -120,7 +120,7 @@ class BatchController extends Controller
 
     /**
      * GET /api/lotes/producto/{productoId}
-     * Obtener lotes de un producto específico
+     * obtiene lotes de un producto especifico
      */
     public function byProduct(int $productoId): JsonResponse
     {
@@ -140,7 +140,7 @@ class BatchController extends Controller
 
     /**
      * GET /api/lotes/proximos-vencer/{dias}
-     * Obtener lotes próximos a vencer
+     * obtiene lotes proximos a vencer
      */
     public function expiringInDays(int $dias): JsonResponse
     {

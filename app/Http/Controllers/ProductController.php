@@ -17,7 +17,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/productos
-     * Listar todos los productos
+     * lista todos los productos
      */
     public function index(): JsonResponse
     {
@@ -37,7 +37,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/productos/{id}
-     * Ver un producto específico
+     * ve un producto especifico
      */
     public function show(int $id): JsonResponse
     {
@@ -63,7 +63,7 @@ class ProductController extends Controller
 
     /**
      * POST /api/productos
-     * Crear nuevo producto
+     *crea nuevo producto
      */
     public function store(CreateProductRequest $request): JsonResponse
     {
@@ -88,7 +88,7 @@ class ProductController extends Controller
 
     /**
      * PUT /api/productos/{id}
-     * Actualizar producto
+     * actualiza producto
      */
     public function update(UpdateProductRequest $request, int $id): JsonResponse
     {
@@ -108,7 +108,7 @@ class ProductController extends Controller
 
     /**
      * DELETE /api/productos/{id}
-     * Eliminar producto
+     * elimina un producto
      */
     public function destroy(int $id): JsonResponse
     {
@@ -128,7 +128,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/productos/buscar/{query}
-     * Buscar productos
+     * busca productos
      */
     public function search(string $query): JsonResponse
     {
@@ -152,7 +152,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/productos/categoria/{categoria}
-     * Productos por categoría
+     * productos por categoria
      */
     public function byCategory(string $categoria): JsonResponse
     {
@@ -172,7 +172,7 @@ class ProductController extends Controller
 
     /**
      * GET /api/productos/stock-bajo
-     * Productos con stock bajo
+     * productos con stock bajo
      */
     public function lowStock(): JsonResponse
     {
@@ -193,7 +193,7 @@ class ProductController extends Controller
 
     /**
      * POST /api/productos/{id}/ajustar-stock
-     * Ajustar stock de un producto
+     * ajustar stock de un producto
      */
     public function adjustStock(AdjustStockRequest $request, int $id): JsonResponse
     {

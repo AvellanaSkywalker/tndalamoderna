@@ -5,47 +5,47 @@ namespace App\Contracts;
 interface AlertRepositoryInterface
 {
     /**
-     * Generar alertas automáticas (SP)
+     * genera alertas automaticas (SP)
      */
     public function generateAlertsWithSP(): bool;
 
     /**
-     * Generar alertas automáticas (Eloquent)
+     * genera alertas automaticas (Eloquent)
      */
     public function generateAlertsWithEloquent(): bool;
 
     /**
-     * Obtener todas las alertas
+     * obtiene todas las alertas
      */
     public function getAllAlerts(): array;
 
     /**
-     * Obtener alertas por tipo
+     * obtiene alertas por tipo
      */
     public function getAlertsByType(string $tipo): array;
 
     /**
-     * Obtener alertas del día
+     * obtiene alertas del dia
      */
     public function getTodayAlerts(): array;
 
     /**
-     * Obtener alertas activas (no resueltas)
+     * obtiene alertas activas (no resueltas)
      */
     public function getActiveAlerts(): array;
 
     /**
-     * Crear una alerta manualmente
+     * crea una alerta manualmente
      */
     public function createAlert(array $data);
 
     /**
-     * Marcar alerta como resuelta
+     * marca alerta como resuelta
      */
     public function resolveAlert(int $id): bool;
 
     /**
-     * Eliminar una alerta
+     * elimina una alerta
      */
     public function deleteAlert(int $id): bool;
 }
