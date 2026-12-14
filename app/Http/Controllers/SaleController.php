@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Services\SaleService;
 use App\Http\Requests\RegisterSaleRequest;
-use App\Http\Resources\SaleResource;
-use App\Http\Resources\SaleCollection;
+use App\Models\Sale;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -18,10 +18,6 @@ class SaleController extends Controller
         private SaleService $saleService
     ) {}
 
-    /**
-     * Registrar una nueva venta
-     * Usa el Service que delega al Repository (SP o Eloquent según config)
-     */
     public function store(RegisterSaleRequest $request): JsonResponse
     {
         try {
@@ -38,9 +34,6 @@ class SaleController extends Controller
         }
     }
 
-    /**
-     * Obtener todas las ventas
-     */
     public function index(): JsonResponse
     {
         try {
@@ -54,9 +47,6 @@ class SaleController extends Controller
         }
     }
 
-    /**
-     * Obtener una venta específica
-     */
     public function show(int $id): JsonResponse
     {
         try {
@@ -75,10 +65,65 @@ class SaleController extends Controller
         }
     }
 
-    /**
-     * Corte de caja diario
-     * Usa el Service que delega al Repository (SP o Eloquent según config)
-     */
+    public function update(Request $request, int $id): JsonResponse
+    {
+        $data = $request->validate([
+            'ID_Cliente' => 'required|integer|exists:Clientes_Cat,ID_Cliente',
+        ]);
+        if ($request->except('ID_Cliente') !== []) {
+            return response()->json(['message' => 'Solo se puede corregir el cliente de una venta registrada.'], 422);
+        }
+
+        return DB::transaction(function () use ($id, $data) {
+            $sale = Sale::lockForUpdate()->findOrFail($id);
+            if ($sale->Fecha_Anulacion !== null) {
+                return response()->json(['message' => 'La venta ya fue anulada.'], 409);
+            }
+            $sale->update($data);
+
+            return response()->json(['data' => $sale]);
+        });
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        return DB::transaction(function () use ($id) {
+            $sale = Sale::lockForUpdate()->findOrFail($id);
+            if ($sale->Fecha_Anulacion === null) {
+                $items = $sale->details()->select('ID_Producto')
+                    ->selectRaw('SUM(Cantidad) AS unidades')
+                    ->groupBy('ID_Producto')->orderBy('ID_Producto')->get();
+                foreach ($items as $item) {
+                    $updated = Product::whereKey($item->ID_Producto)->increment('Cantidad', $item->unidades);
+                    abort_unless($updated === 1, 409, 'No se pudo devolver un producto al inventario.');
+                }
+                $sale->Fecha_Anulacion = now();
+                $sale->save();
+            }
+
+            return response()->json(['message' => 'Venta anulada.', 'data' => $sale]);
+        }, 3);
+    }
+
+    public function ventasHoy(): JsonResponse
+    {
+        $start = today();
+        $sales = Sale::with(['customer', 'details.product'])
+            ->where('Fecha_y_Hora_Venta', '>=', $start)
+            ->where('Fecha_y_Hora_Venta', '<', $start->copy()->addDay())
+            ->orderByDesc('Fecha_y_Hora_Venta')->orderByDesc('ID_Venta')->get();
+
+        return response()->json($sales);
+    }
+
+    public function generatePDF(int $id)
+    {
+        $sale = Sale::with('details.product')->findOrFail($id);
+
+        return Pdf::loadView('ventas.comprobante', ['sale' => $sale])
+            ->download("venta-{$id}.pdf");
+    }
+
     public function corteDiario(Request $request): JsonResponse
     {
         try {
@@ -97,10 +142,6 @@ class SaleController extends Controller
         }
     }
 
-    /**
-     * Reporte semanal
-     * Usa el Service que delega al Repository (SP o Eloquent según config)
-     */
     public function reporteSemanal(Request $request): JsonResponse
     {
         try {
@@ -121,13 +162,9 @@ class SaleController extends Controller
         }
     }
 
-    /**
-     * Descargar reporte semanal en PDF
-     */
     public function reporteSemanalPDF()
     {
         try {
-            // Obtener datos del reporte
             $pdo = DB::connection()->getPdo();
             $stmt = $pdo->prepare('EXEC sp_reporte_semanal');
             $stmt->execute();
@@ -138,7 +175,6 @@ class SaleController extends Controller
             $stmt->nextRowset();
             $gananciaSemanal = $stmt->fetchAll(\PDO::FETCH_OBJ);
 
-            // Obtener alertas recientes para incluir en el reporte
             $alertasResumen = DB::table('Bandeja_Alertas')
                 ->select('Tipo_Alerta', DB::raw('count(*) as total'))
                 ->whereDate('Fecha_Generada', '>=', Carbon::now()->subDays(7))
@@ -146,7 +182,6 @@ class SaleController extends Controller
                 ->pluck('total', 'Tipo_Alerta')
                 ->toArray();
 
-            // Preparar datos para la vista
             $data = [
                 'ventasDiarias' => $ventasDiarias,
                 'productos' => $productos,
@@ -157,12 +192,10 @@ class SaleController extends Controller
                 'fechaReporte' => Carbon::now()->format('d/m/Y H:i:s')
             ];
 
-            // Generar PDF
             $pdf = Pdf::loadView('reportes.reporte_semanal', $data)
                 ->setPaper('a4', 'portrait')
                 ->setOption('defaultFont', 'Arial');
 
-            // Descargar PDF con nombre descriptivo
             $nombreArchivo = 'reporte_semanal_' . Carbon::now()->format('Y-m-d_His') . '.pdf';
 
             return $pdf->download($nombreArchivo);

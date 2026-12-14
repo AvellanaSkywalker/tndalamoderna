@@ -16,7 +16,7 @@ class CreateProductRequest extends FormRequest
         return [
             'nombre' => 'required|string|max:50',
             'desc' => 'required|string|max:200',
-            'id_prov' => 'required|integer|exists:Proveedores,id',
+            'id_prov' => 'required|integer|exists:Proveedores_Cat,ID_Proveedor',
             'p_compra' => 'required|numeric|min:0',
             'p_venta' => 'required|numeric|min:0|gt:p_compra',
             'cant' => 'required|integer|min:1',

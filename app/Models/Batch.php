@@ -16,7 +16,6 @@ class Batch extends Model
     ];
     public function products(): HasMany
     {
-        // Usamos el nombre del modelo en inglés y la llave foránea 'Lote'
         return $this->hasMany(Product::class, 'Lote', 'ID_Lote');
     }
 }

@@ -10,58 +10,37 @@ class BatchService
         private BatchRepositoryInterface $batchRepository
     ) {}
 
-    /**
-     * Obtener todos los lotes
-     */
     public function getAllBatches(): array
     {
         return $this->batchRepository->getAllBatches();
     }
 
-    /**
-     * Obtener un lote por ID
-     */
     public function getBatchById(int $id)
     {
         return $this->batchRepository->getBatchById($id);
     }
 
-    /**
-     * Crear un nuevo lote
-     */
     public function createBatch(array $data)
     {
         $this->validateBatchData($data);
         return $this->batchRepository->createBatch($data);
     }
 
-    /**
-     * Actualizar un lote
-     */
     public function updateBatch(int $id, array $data): bool
     {
         return $this->batchRepository->updateBatch($id, $data);
     }
 
-    /**
-     * Eliminar un lote
-     */
     public function deleteBatch(int $id): bool
     {
         return $this->batchRepository->deleteBatch($id);
     }
 
-    /**
-     * Obtener lotes por producto
-     */
     public function getBatchesByProduct(int $productId): array
     {
         return $this->batchRepository->getBatchesByProduct($productId);
     }
 
-    /**
-     * Obtener lotes próximos a vencer
-     */
     public function getExpiringBatches(int $days): array
     {
         if ($days < 1 || $days > 365) {
@@ -73,17 +52,11 @@ class BatchService
         return $this->batchRepository->getExpiringBatches($days);
     }
 
-    /**
-     * Obtener lotes vencidos
-     */
     public function getExpiredBatches(): array
     {
         return $this->batchRepository->getExpiredBatches();
     }
 
-    /**
-     * Validar datos del lote
-     */
     private function validateBatchData(array $data): void
     {
         if (isset($data['Fecha_Caducidad'])) {

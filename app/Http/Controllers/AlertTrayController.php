@@ -12,10 +12,6 @@ class AlertTrayController extends Controller
         private AlertService $alertService
     ) {}
 
-    /**
-     * POST /api/alertas-charola/generar
-     * Generar alertas automáticas
-     */
     public function generar(): JsonResponse
     {
         try {
@@ -32,10 +28,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * GET /api/alertas-charola
-     * Obtener todas las alertas
-     */
     public function index(): JsonResponse
     {
         try {
@@ -52,10 +44,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * GET /api/alertas-charola/{id}
-     * Obtener una alerta específica
-     */
     public function show(int $id): JsonResponse
     {
         try {
@@ -79,10 +67,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * POST /api/alertas-charola
-     * Crear una alerta manualmente
-     */
     public function store(Request $request): JsonResponse
     {
         try {
@@ -104,10 +88,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * PUT /api/alertas-charola/{id}
-     * Actualizar una alerta (no implementado en el original)
-     */
     public function update(Request $request, int $id): JsonResponse
     {
         return response()->json([
@@ -115,10 +95,6 @@ class AlertTrayController extends Controller
         ], 501);
     }
 
-    /**
-     * DELETE /api/alertas-charola/{id}
-     * Eliminar una alerta
-     */
     public function destroy(int $id): JsonResponse
     {
         try {
@@ -135,10 +111,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * GET /api/alertas-charola/activas/todas
-     * Obtener alertas activas (no resueltas)
-     */
     public function getActive(): JsonResponse
     {
         try {
@@ -156,10 +128,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * PATCH /api/alertas-charola/{id}/resolver
-     * Marcar alerta como resuelta
-     */
     public function resolve(int $id): JsonResponse
     {
         try {
@@ -176,10 +144,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * GET /api/alertas-charola/tipo/{tipo}
-     * Obtener alertas por tipo
-     */
     public function porTipo(string $tipo): JsonResponse
     {
         try {
@@ -202,10 +166,6 @@ class AlertTrayController extends Controller
         }
     }
 
-    /**
-     * GET /api/alertas-charola/hoy
-     * Obtener alertas del día actual
-     */
     public function hoy(): JsonResponse
     {
         try {

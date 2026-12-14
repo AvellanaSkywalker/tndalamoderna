@@ -10,9 +10,6 @@ class AlertService
         private AlertRepositoryInterface $alertRepository
     ) {}
 
-    /**
-     * Generar alertas automáticas
-     */
     public function generateAlerts(): bool
     {
         $mode = config('app.sales_mode', 'sp');
@@ -24,17 +21,11 @@ class AlertService
         return $this->alertRepository->generateAlertsWithSP();
     }
 
-    /**
-     * Obtener todas las alertas
-     */
     public function getAllAlerts(): array
     {
         return $this->alertRepository->getAllAlerts();
     }
 
-    /**
-     * Obtener alertas por tipo
-     */
     public function getAlertsByType(string $tipo): array
     {
         $tiposValidos = ['stock_bajo', 'proximo_caducar', 'vencido'];
@@ -48,14 +39,10 @@ class AlertService
         return $this->alertRepository->getAlertsByType($tipo);
     }
 
-    /**
-     * Obtener alertas del día
-     */
     public function getTodayAlerts(): array
     {
         $alerts = $this->alertRepository->getTodayAlerts();
 
-        // Agrupar por tipo para resumen
         $summary = [];
         foreach ($alerts as $alert) {
             $tipo = $alert['Tipo_Alerta'] ?? 'sin_tipo';
@@ -69,42 +56,27 @@ class AlertService
         ];
     }
 
-    /**
-     * Obtener alertas activas (no resueltas)
-     */
     public function getActiveAlerts(): array
     {
         return $this->alertRepository->getActiveAlerts();
     }
 
-    /**
-     * Crear alerta manualmente
-     */
     public function createAlert(array $data)
     {
         $this->validateAlertData($data);
         return $this->alertRepository->createAlert($data);
     }
 
-    /**
-     * Marcar alerta como resuelta
-     */
     public function resolveAlert(int $id): bool
     {
         return $this->alertRepository->resolveAlert($id);
     }
 
-    /**
-     * Eliminar una alerta
-     */
     public function deleteAlert(int $id): bool
     {
         return $this->alertRepository->deleteAlert($id);
     }
 
-    /**
-     * Validar datos de alerta
-     */
     private function validateAlertData(array $data): void
     {
         $tiposValidos = ['stock_bajo', 'proximo_caducar', 'vencido'];

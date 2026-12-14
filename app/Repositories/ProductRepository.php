@@ -31,8 +31,8 @@ class ProductRepository implements ProductRepositoryInterface
     {
         try {
             DB::statement(
-                'EXEC sp_gestion_inventario 
-                    @accion = ?, @nombre = ?, @desc = ?, @id_prov = ?, 
+                'EXEC sp_gestion_inventario
+                    @accion = ?, @nombre = ?, @desc = ?, @id_prov = ?,
                     @p_compra = ?, @p_venta = ?, @cant = ?, @num_lote = ?, @caducidad = ?',
                 [
                     'agregar',
@@ -47,9 +47,8 @@ class ProductRepository implements ProductRepositoryInterface
                 ]
             );
 
-            // Obtener el producto recién creado
             $products = DB::select(
-                'SELECT TOP 1 * FROM Productos WHERE nombre = ? ORDER BY id DESC',
+                'SELECT TOP 1 * FROM Productos_Cat WHERE Nombre_Producto = ? ORDER BY ID_Producto DESC',
                 [$data['nombre']]
             );
 
@@ -103,8 +102,8 @@ class ProductRepository implements ProductRepositoryInterface
     {
         try {
             DB::statement(
-                'EXEC sp_gestion_inventario 
-                    @accion = ?, @id_prod = ?, @nombre = ?, @desc = ?, 
+                'EXEC sp_gestion_inventario
+                    @accion = ?, @id_prod = ?, @nombre = ?, @desc = ?,
                     @p_compra = ?, @p_venta = ?, @cant = ?',
                 [
                     'actualizar',
@@ -189,9 +188,9 @@ class ProductRepository implements ProductRepositoryInterface
     public function searchProducts(string $query): array
     {
         $products = DB::select(
-            "SELECT * FROM Productos 
-             WHERE nombre LIKE ? OR descripcion LIKE ? 
-             ORDER BY nombre",
+            "SELECT * FROM Productos_Cat
+             WHERE Nombre_Producto LIKE ? OR Descripcion_Producto LIKE ?
+             ORDER BY Nombre_Producto",
             ["%{$query}%", "%{$query}%"]
         );
 
@@ -201,9 +200,9 @@ class ProductRepository implements ProductRepositoryInterface
     public function getLowStockProducts(): array
     {
         $products = DB::select(
-            "SELECT * FROM Productos 
-             WHERE stock <= stock_minimo 
-             ORDER BY stock ASC"
+            "SELECT * FROM Productos_Cat
+             WHERE Cantidad <= stock_minimo
+             ORDER BY Cantidad ASC"
         );
 
         return $products;
@@ -212,9 +211,9 @@ class ProductRepository implements ProductRepositoryInterface
     public function getProductsByCategory(string $categoria): array
     {
         $products = DB::select(
-            "SELECT * FROM Productos 
-             WHERE categoria = ? 
-             ORDER BY nombre",
+            "SELECT * FROM Productos_Cat
+             WHERE categoria = ?
+             ORDER BY Nombre_Producto",
             [$categoria]
         );
 

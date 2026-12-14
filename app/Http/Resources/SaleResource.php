@@ -7,11 +7,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class SaleResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
     public function toArray(Request $request): array
     {
         return [
@@ -22,7 +17,6 @@ class SaleResource extends JsonResource
             'Cambio' => $this->Cambio,
             'Fecha_y_Hora_Venta' => $this->Fecha_y_Hora_Venta,
 
-            // Relaciones
             'customer' => [
                 'id' => $this->cliente->ID_Cliente ?? null,
                 'nombre' => $this->cliente->Nombre ?? null,

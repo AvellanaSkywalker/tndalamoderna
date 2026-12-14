@@ -27,10 +27,8 @@ class AlertRepository implements AlertRepositoryInterface
         try {
             DB::beginTransaction();
 
-            // Limpiar alertas anteriores del día
             AlertTray::whereDate('Fecha_Generada', today())->delete();
 
-            // Generar alertas de stock bajo
             $productosStockBajo = Product::whereRaw('Cantidad <= stock_minimo')->get();
 
             foreach ($productosStockBajo as $producto) {
@@ -42,7 +40,6 @@ class AlertRepository implements AlertRepositoryInterface
                 ]);
             }
 
-            // Generar alertas de productos próximos a caducar (15 días)
             $lotes = DB::table('Lotes')
                 ->whereBetween('Fecha_Caducidad', [today(), today()->addDays(15)])
                 ->get();

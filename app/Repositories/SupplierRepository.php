@@ -81,7 +81,7 @@ class SupplierRepository implements SupplierRepositoryInterface
     {
         try {
             $products = DB::select(
-                "SELECT * FROM Productos WHERE id_proveedor = ? ORDER BY nombre",
+                "SELECT * FROM Productos_Cat WHERE ID_Prove = ? ORDER BY Nombre_Producto",
                 [$supplierId]
             );
 

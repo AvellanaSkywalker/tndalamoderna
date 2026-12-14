@@ -13,10 +13,6 @@ class CustomerController extends Controller
         private CustomerService $customerService
     ) {}
 
-    /**
-     * GET /api/clientes
-     * Listar todos los clientes
-     */
     public function index(): JsonResponse
     {
         try {
@@ -33,10 +29,6 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * GET /api/clientes/{id}
-     * Ver un cliente específico
-     */
     public function show(int $id): JsonResponse
     {
         try {
@@ -53,10 +45,6 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * POST /api/clientes
-     * Crear un nuevo cliente
-     */
     public function store(CreateCustomerRequest $request): JsonResponse
     {
         try {
@@ -78,10 +66,6 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * PUT /api/clientes/{id}
-     * Actualizar un cliente existente
-     */
     public function update(UpdateCustomerRequest $request, int $id): JsonResponse
     {
         try {
@@ -98,10 +82,6 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * DELETE /api/clientes/{id}
-     * Eliminar un cliente
-     */
     public function destroy(int $id): JsonResponse
     {
         try {
@@ -118,10 +98,6 @@ class CustomerController extends Controller
         }
     }
 
-    /**
-     * GET /api/clientes/{id}/compras
-     * Obtener historial de compras de un cliente
-     */
     public function purchases(int $id): JsonResponse
     {
         try {

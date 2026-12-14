@@ -18,7 +18,9 @@ class SaleDetail extends Model
         'ID_Venta',
         'ID_Producto',
         'Cantidad',
-        'Precio_Unitario'
+        'Precio_Unitario',
+        'Subtotal',
+        'Descuento'
     ];
 
     public function sale(): BelongsTo

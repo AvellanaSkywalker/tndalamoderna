@@ -10,6 +10,7 @@ class AlertTray extends Model
     protected $primaryKey = 'ID_Alerta';
     public $timestamps = false;
     protected $fillable = [
+        'Resuelta',
         'Mensaje',
         'Tipo_Alerta',
         'Fecha_Generada'

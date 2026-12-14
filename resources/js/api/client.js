@@ -1,10 +1,5 @@
-// resources/js/api/client.js
 import axios from 'axios';
 
-/**
- * Cliente HTTP configurado con Axios
- * Maneja autenticación, headers y errores globalmente
- */
 const apiClient = axios.create({
     baseURL: '/api',
     headers: {
@@ -12,13 +7,11 @@ const apiClient = axios.create({
         'Accept': 'application/json',
         'X-Requested-With': 'XMLHttpRequest'
     },
-    timeout: 10000 // 10 segundos
+    timeout: 10000
 });
 
-// Request interceptor (agregar token, etc.)
 apiClient.interceptors.request.use(
     config => {
-        // Si tienes autenticación con token
         const token = localStorage.getItem('auth_token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
@@ -30,17 +23,13 @@ apiClient.interceptors.request.use(
     }
 );
 
-// Response interceptor (manejo global de errores)
 apiClient.interceptors.response.use(
     response => response,
     error => {
-        // Manejo centralizado de errores
         if (error.response) {
             switch (error.response.status) {
                 case 401:
-                    // No autorizado - redirigir al login
                     console.error('No autorizado');
-                    // window.location.href = '/login';
                     break;
                 case 403:
                     console.error('Acceso prohibido');
@@ -49,7 +38,6 @@ apiClient.interceptors.response.use(
                     console.error('Recurso no encontrado');
                     break;
                 case 422:
-                    // Errores de validación (manejado por componente)
                     break;
                 case 500:
                     console.error('Error del servidor');

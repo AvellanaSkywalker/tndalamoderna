@@ -13,10 +13,6 @@ class SupplierController extends Controller
         private SupplierService $supplierService
     ) {}
 
-    /**
-     * GET /api/proveedores
-     * Listar todos los proveedores
-     */
     public function index(): JsonResponse
     {
         try {
@@ -33,10 +29,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * GET /api/proveedores/{id}
-     * Ver un proveedor específico
-     */
     public function show(int $id): JsonResponse
     {
         try {
@@ -53,10 +45,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * POST /api/proveedores
-     * Crear un nuevo proveedor
-     */
     public function store(CreateSupplierRequest $request): JsonResponse
     {
         try {
@@ -78,10 +66,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * PUT /api/proveedores/{id}
-     * Actualizar un proveedor existente
-     */
     public function update(UpdateSupplierRequest $request, int $id): JsonResponse
     {
         try {
@@ -98,10 +82,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * DELETE /api/proveedores/{id}
-     * Eliminar un proveedor
-     */
     public function destroy(int $id): JsonResponse
     {
         try {
@@ -118,10 +98,6 @@ class SupplierController extends Controller
         }
     }
 
-    /**
-     * GET /api/proveedores/{id}/productos
-     * Obtener productos de un proveedor
-     */
     public function products(int $id): JsonResponse
     {
         try {

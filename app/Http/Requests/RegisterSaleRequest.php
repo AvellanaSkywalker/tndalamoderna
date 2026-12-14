@@ -16,12 +16,12 @@ class RegisterSaleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'ID_Cliente' => 'required|integer|exists:Cliente,ID_Cliente',
+            'ID_Cliente' => 'required|integer|exists:Clientes_Cat,ID_Cliente',
             'Total' => 'required|numeric|min:0',
             'Pago' => 'required|numeric|min:0',
             'Cambio' => 'required|numeric|min:0',
             'Detalles' => 'required|array|min:1',
-            'Detalles.*.ID_Producto' => 'required|integer|exists:Producto,ID_Producto',
+            'Detalles.*.ID_Producto' => 'required|integer|exists:Productos_Cat,ID_Producto',
             'Detalles.*.Cantidad' => 'required|integer|min:1',
             'Detalles.*.Precio_Unitario' => 'required|numeric|min:0',
             'Detalles.*.Subtotal' => 'required|numeric|min:0',

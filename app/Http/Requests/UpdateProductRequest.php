@@ -16,7 +16,7 @@ class UpdateProductRequest extends FormRequest
         return [
             'nombre' => 'sometimes|required|string|max:50',
             'desc' => 'sometimes|required|string|max:200',
-            'id_prov' => 'sometimes|required|integer|exists:Proveedores,id',
+            'id_prov' => 'sometimes|required|integer|exists:Proveedores_Cat,ID_Proveedor',
             'p_compra' => 'sometimes|required|numeric|min:0',
             'p_venta' => 'sometimes|required|numeric|min:0',
             'cant' => 'sometimes|required|integer|min:0',
