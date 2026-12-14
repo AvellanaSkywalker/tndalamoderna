@@ -1,43 +1,35 @@
-# Logs
 *.log
 /storage/logs/*.log
 
-# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Environment
 .env
 .env.*
 .phpactor.json
 
-# PHPUnit
 .phpunit.result.cache
 /.phpunit.cache
 
-# IDEs
 /.fleet
 /.idea
 /.nova
 /.vscode
 /.zed
 
-# Node & Composer
 /node_modules
 /vendor
 
-# Laravel build & storage
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
 
-# Homestead
 Homestead.json
 Homestead.yaml
 
-# Coverage
 /coverage
 
+/docs

@@ -7,9 +7,6 @@ use Illuminate\Http\JsonResponse;
 
 class TestController extends Controller
 {
-    /**
-     * GET - Obtener datos de prueba
-     */
     public function index(): JsonResponse
     {
         return response()->json([
@@ -26,13 +23,10 @@ class TestController extends Controller
         ], 200);
     }
 
-    /**
-     * POST - Crear nuevo recurso
-     */
     public function store(Request $request): JsonResponse
     {
         $data = $request->all();
-        
+
         return response()->json([
             'success' => true,
             'message' => 'POST request exitoso - Recurso creado',
@@ -44,13 +38,10 @@ class TestController extends Controller
         ], 201);
     }
 
-    /**
-     * PUT - Actualizar recurso existente
-     */
     public function update(Request $request, $id): JsonResponse
     {
         $data = $request->all();
-        
+
         return response()->json([
             'success' => true,
             'message' => "PUT request exitoso - Recurso {$id} actualizado",
@@ -62,9 +53,6 @@ class TestController extends Controller
         ], 200);
     }
 
-    /**
-     * DELETE - Eliminar recurso
-     */
     public function destroy($id): JsonResponse
     {
         return response()->json([
@@ -77,9 +65,6 @@ class TestController extends Controller
         ], 200);
     }
 
-    /**
-     * GET - Obtener un recurso específico
-     */
     public function show($id): JsonResponse
     {
         return response()->json([

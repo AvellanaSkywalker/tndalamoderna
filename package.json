@@ -19,6 +19,8 @@
         "vite": "^7.0.7"
     },
     "dependencies": {
+        "@vueuse/core": "^14.2.1",
+        "pinia": "^3.0.4",
         "vue": "^3.5.28"
     }
 }

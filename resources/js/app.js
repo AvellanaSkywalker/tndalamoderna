@@ -1,5 +1,5 @@
-import { createApp } from "vue"
-import TestComponent from "./components/testcomponente/TestComponent.vue"
-import '../css/app.css';
+import { createApp } from 'vue';
+import App from './pos/App.vue';
+import '../css/pos.css';
 
-createApp(TestComponent).mount("#app")
+createApp(App).mount('#app');
